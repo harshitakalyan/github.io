@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshita Kalyanaraman — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #0D9488; --teal-light: #CCFBF1; --teal-mid: #5EEAD4; --teal-dark: #0F766E;
+      --white: #FFFFFF; --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+      --gray-400: #94A3B8; --gray-600: #475569; --gray-800: #1E293B; --black: #0A0A0A;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 12px;
+      --t: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--white); color: var(--gray-800); line-height: 1.6; overflow-x: hidden; }
+    h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; }
+    em { font-style: italic; color: var(--teal); }
+    a { text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 6rem 0; }
+    .section-label { font-family: var(--font-body); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 1.2rem; }
+    .section-heading { font-size: clamp(2rem,4vw,3rem); color: var(--black); margin-bottom: 2.5rem; font-weight: 300; }
+    .section-header { margin-bottom: 3rem; }
+    .btn-primary { display: inline-block; background: var(--teal); color: var(--white); padding: 0.85rem 2rem; border-radius: 50px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; transition: background var(--t), transform var(--t), box-shadow var(--t); }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,0.3); }
+    .btn-outline { display: inline-block; color: var(--teal); border: 1.5px solid var(--teal); padding: 0.85rem 2rem; border-radius: 50px; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; transition: background var(--t), color var(--t), transform var(--t); }
+    .btn-outline:hover { background: var(--teal); color: var(--white); transform: translateY(-2px); }
+
+    /* NAV */
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; transition: background var(--t), box-shadow var(--t); }
+    #navbar.scrolled { background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--gray-200); }
+    .nav-logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--teal); }
+    .nav-links { list-style: none; display: flex; gap: 2.5rem; }
+    .nav-links a { font-size: 0.85rem; color: var(--gray-600); transition: color var(--t); position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1.5px; background: var(--teal); transition: width var(--t); }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; z-index: 102; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--gray-800); transition: var(--t); border-radius: 2px; }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding: 0 2rem; overflow: hidden; }
+    .hero-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; padding-top: 4rem; }
+    .hero-eyebrow { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 1.2rem; }
+    .hero-name { font-size: clamp(3.5rem,8vw,7rem); font-weight: 300; line-height: 1; color: var(--black); margin-bottom: 1.5rem; }
+    .hero-tagline { font-size: 1.15rem; color: var(--gray-600); font-weight: 300; margin-bottom: 2.5rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-decoration { position: absolute; right: -6vw; top: 50%; transform: translateY(-50%); pointer-events: none; z-index: 1; }
+    .deco-ring { position: absolute; border-radius: 50%; border: 1px solid var(--teal-light); }
+    .ring-1 { width: 360px; height: 360px; top: -180px; left: -180px; animation: spin 30s linear infinite; }
+    .ring-2 { width: 500px; height: 500px; top: -250px; left: -250px; border-color: #E0F7F4; animation: spin 45s linear infinite reverse; }
+    .ring-3 { width: 640px; height: 640px; top: -320px; left: -320px; border-color: #F0FFFE; animation: spin 60s linear infinite; }
+    .hero-scroll-hint { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-400); display: flex; align-items: center; gap: 0.75rem; }
+    .scroll-line { display: block; width: 40px; height: 1px; background: var(--teal-mid); }
+
+    /* ABOUT */
+    #about { background: var(--gray-50); }
+    .about-grid { display: grid; grid-template-columns: 160px 1fr; gap: 3rem; align-items: start; }
+    .about-text { font-size: 1.05rem; color: var(--gray-600); font-weight: 300; margin-bottom: 1.2rem; line-height: 1.8; }
+    .about-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--gray-200); }
+    .stat-num { display: block; font-family: var(--font-display); font-size: 2.5rem; color: var(--teal); line-height: 1; }
+    .stat-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em; color: var(--gray-400); text-transform: uppercase; margin-top: 0.3rem; display: block; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--white); }
+    .experience-list { display: flex; flex-direction: column; }
+    .exp-card { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; padding: 2.5rem 0; border-bottom: 1px solid var(--gray-100); position: relative; }
+    .exp-card::before { content: ''; position: absolute; left: -2rem; top: 0; bottom: 0; width: 3px; background: var(--teal); transform: scaleY(0); transform-origin: top; transition: transform 0.4s ease; border-radius: 2px; }
+    .exp-card:hover::before { transform: scaleY(1); }
+    .exp-date { display: block; font-size: 0.78rem; font-weight: 500; color: var(--teal); margin-bottom: 0.4rem; }
+    .exp-type { display: inline-block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); border: 1px solid var(--gray-200); border-radius: 50px; padding: 0.2rem 0.7rem; }
+    .exp-title { font-family: var(--font-display); font-size: 1.4rem; color: var(--black); margin-bottom: 0.3rem; }
+    .exp-company { font-size: 0.9rem; color: var(--gray-600); font-weight: 500; margin-bottom: 1rem; }
+    .exp-location { font-weight: 300; color: var(--gray-400); }
+    .exp-bullets { list-style: none; margin-bottom: 1rem; }
+    .exp-bullets li { font-size: 0.92rem; color: var(--gray-600); font-weight: 300; line-height: 1.7; padding-left: 1rem; position: relative; margin-bottom: 0.4rem; }
+    .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--teal-mid); font-size: 0.7rem; top: 0.3em; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag { font-size: 0.72rem; font-weight: 500; background: var(--teal-light); color: var(--teal-dark); padding: 0.25rem 0.8rem; border-radius: 50px; }
+
+    /* SKILLS */
+    #skills { background: var(--gray-50); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; }
+    .skill-cat-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 1.2rem; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .skill-pill { font-size: 0.82rem; background: var(--white); color: #334155; border: 1px solid var(--gray-200); padding: 0.4rem 1rem; border-radius: 50px; transition: border-color var(--t), color var(--t); cursor: default; }
+    .skill-pill:hover { border-color: var(--teal-mid); color: var(--teal-dark); }
+    .skill-pill.highlight { background: var(--teal-light); color: var(--teal-dark); border-color: var(--teal-mid); }
+
+    /* LEADERSHIP */
+    #leadership { background: var(--white); }
+    .leadership-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .lead-card { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: var(--radius); padding: 1.75rem; transition: transform var(--t), box-shadow var(--t), border-color var(--t); }
+    .lead-card:hover { box-shadow: 0 16px 48px rgba(13,148,136,0.12); border-color: var(--teal-mid); transform: translateY(-4px); }
+    .lead-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+    .lead-org { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+    .lead-date { font-size: 0.72rem; color: var(--gray-400); }
+    .lead-card h4 { font-family: var(--font-display); font-size: 1.15rem; color: var(--black); margin-bottom: 0.6rem; }
+    .lead-card p { font-size: 0.875rem; color: var(--gray-600); line-height: 1.7; font-weight: 300; }
+
+    /* CONTACT */
+    #contact { background: var(--black); color: var(--white); text-align: center; }
+    #contact .section-label { color: var(--teal-mid); }
+    #contact .section-heading { color: var(--white); }
+    .contact-sub { font-size: 1.05rem; color: #94A3B8; font-weight: 300; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.8; }
+    .contact-links { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; margin-bottom: 2.5rem; }
+    .contact-item { display: flex; align-items: center; gap: 0.9rem; color: #CBD5E1; font-size: 0.95rem; font-weight: 300; transition: color var(--t); }
+    .contact-item:hover { color: var(--teal-mid); }
+    .contact-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid #334155; border-radius: 50%; font-size: 0.8rem; color: var(--teal-mid); }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 1px solid #1E293B; padding: 1.5rem 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: #475569; }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      .skills-grid, .leadership-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .exp-card { grid-template-columns: 1fr; gap: 0.75rem; }
+      .exp-card-left { display: flex; gap: 1rem; align-items: center; }
+    }
+    @media (max-width: 640px) {
+      #navbar { padding: 1rem 1.5rem; }
+      .nav-links { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.97); flex-direction: column; align-items: center; justify-content: center; gap: 2rem; z-index: 101; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1.2rem; }
+      .nav-toggle { display: flex; }
+      .skills-grid, .leadership-grid { grid-template-columns: 1fr; }
+      .hero-name { font-size: clamp(2.8rem,12vw,4rem); }
+      .about-stats { gap: 1.5rem; }
+      .footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
+      section { padding: 4rem 0; }
+      .container { padding: 0 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-logo">HK</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Business Analytics &amp; Information Technology</p>
+      <h1 class="hero-name">Harshita<br /><em>Kalyanaraman</em></h1>
+      <p class="hero-tagline">Turning data into decisions. Rutgers Business School '27.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-decoration">
+      <div class="deco-ring ring-1"></div>
+      <div class="deco-ring ring-2"></div>
+      <div class="deco-ring ring-3"></div>
+    </div>
+    <div class="hero-scroll-hint">Scroll <span class="scroll-line"></span></div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-label-col">
+          <span class="section-label">01 &mdash; About</span>
+        </div>
+        <div class="about-body">
+          <h2 class="section-heading">Analytical by nature,<br /><em>strategic by choice.</em></h2>
+          <p class="about-text">I'm a Business Analytics &amp; Information Technology student at Rutgers Business School (GPA 3.8, Dean's List every semester), with a minor in Digital Communication, Information, and Media. I combine technical skills &mdash; data analysis, machine learning, SQL, Python &mdash; with a sharp eye for communication and strategy.</p>
+          <p class="about-text">From auditing financial compliance at Ernst &amp; Young to building supplier databases for public institutions, I thrive at the intersection of data and real-world impact. I'm bilingual in Tamil and French, and I'm passionate about consulting, risk analytics, and helping organizations make smarter decisions.</p>
+          <div class="about-stats">
+            <div class="stat"><span class="stat-num">3.8</span><span class="stat-label">GPA</span></div>
+            <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Internships &amp; Externs</span></div>
+            <div class="stat"><span class="stat-num">3</span><span class="stat-label">Languages</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">02 &mdash; Experience</span>
+        <h2 class="section-heading">Where I've <em>made an impact.</em></h2>
+      </div>
+      <div class="experience-list">
+
+        <div class="exp-card">
+          <div class="exp-card-left">
+            <span class="exp-date">June 2025 &ndash; Present</span>
+            <span class="exp-type">Internship</span>
+          </div>
+          <div class="exp-card-right">
+            <h3 class="exp-title">Personal Independence Compliance Audit Intern</h3>
+            <p class="exp-company">Ernst &amp; Young <span class="exp-location">&middot; Remote</span></p>
+            <ul class="exp-bullets">
+              <li>Leverage EY compliance tools (PICART, GMS, GIS) to assess and audit financial data for 75+ employees weekly</li>
+              <li>Analyze personal financial disclosures to flag potential violations, supporting risk mitigation and regulatory compliance</li>
+              <li>Monitor risk by evaluating compliance data and providing data-driven guidance on ethics-related inquiries</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="tag">Risk &amp; Compliance</span>
+              <span class="tag">Financial Auditing</span>
+              <span class="tag">Data Analysis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-card-left">
+            <span class="exp-date">Oct 2024 &ndash; Present</span>
+            <span class="exp-type">Research</span>
+          </div>
+          <div class="exp-card-right">
+            <h3 class="exp-title">Research Assistant</h3>
+            <p class="exp-company">Rutgers University <span class="exp-location">&middot; New Brunswick, NJ</span></p>
+            <ul class="exp-bullets">
+              <li>Developing a performance-based database of verified local businesses to support procurement for major public institutions</li>
+              <li>Streamlining Atlantic and Camden county data for quick access to 200+ verified supplier performance metrics</li>
+              <li>Building a scalable database framework via Excel to ensure long-term usability and institutional impact</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="tag">Database Development</span>
+              <span class="tag">Excel</span>
+              <span class="tag">Procurement</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-card-left">
+            <span class="exp-date">Aug &ndash; Sep 2024</span>
+            <span class="exp-type">Externship</span>
+          </div>
+          <div class="exp-card-right">
+            <h3 class="exp-title">Web3 Security Data Analytics Extern</h3>
+            <p class="exp-company">Webacy via Extern <span class="exp-location">&middot; Remote</span></p>
+            <ul class="exp-bullets">
+              <li>Applied unsupervised machine learning to identify similarities among smart contracts for effective data categorization</li>
+              <li>Performed frequency and correlation analysis of risk tags, enhancing risk assessment proficiency</li>
+              <li>Used Excel and Tableau to analyze 100+ risk profiles and smart contract vulnerabilities</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">Web3 / Blockchain</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-card-left">
+            <span class="exp-date">Jun &ndash; Jul 2024</span>
+            <span class="exp-type">Externship</span>
+          </div>
+          <div class="exp-card-right">
+            <h3 class="exp-title">Consulting &amp; Market Research Extern</h3>
+            <p class="exp-company">Happy Sneeze via Extern <span class="exp-location">&middot; Remote</span></p>
+            <ul class="exp-bullets">
+              <li>Conducted secondary research on size, structure, and trends of 100+ companies in the integrative women's health market</li>
+              <li>Formulated outreach strategy to attract potential partners based on strategic alignment with company goals</li>
+              <li>Compiled findings into a comprehensive presentation ensuring conciseness and relevance to company objectives</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="tag">Market Research</span>
+              <span class="tag">Strategy</span>
+              <span class="tag">Consulting</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">03 &mdash; Skills</span>
+        <h2 class="section-heading">Tools of <em>my trade.</em></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4 class="skill-cat-title">Technical</h4>
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Tableau</span>
+            <span class="skill-pill">Excel</span>
+            <span class="skill-pill">PowerPoint</span>
+            <span class="skill-pill">Canva</span>
+            <span class="skill-pill">Machine Learning</span>
+            <span class="skill-pill">Data Analysis</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4 class="skill-cat-title">Domain</h4>
+          <div class="skill-pills">
+            <span class="skill-pill">Risk &amp; Compliance</span>
+            <span class="skill-pill">Financial Auditing</span>
+            <span class="skill-pill">Market Research</span>
+            <span class="skill-pill">Consulting</span>
+            <span class="skill-pill">Database Management</span>
+            <span class="skill-pill">Business Analytics</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4 class="skill-cat-title">Languages</h4>
+          <div class="skill-pills">
+            <span class="skill-pill highlight">English</span>
+            <span class="skill-pill highlight">Tamil (Biliteracy Seal)</span>
+            <span class="skill-pill highlight">French (Biliteracy Seal)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">04 &mdash; Leadership &amp; Programs</span>
+        <h2 class="section-heading">Building presence, <em>beyond the classroom.</em></h2>
+      </div>
+      <div class="leadership-grid">
+
+        <div class="lead-card">
+          <div class="lead-card-header">
+            <span class="lead-org">Phi Chi Theta</span>
+            <span class="lead-date">May 2024 &ndash; Present</span>
+          </div>
+          <h4>Co-Director of Marketing</h4>
+          <p>Promoted rush week via innovative strategies and brand partnerships, increasing turnout by 25%. Manages social media presence and graphic design across digital and physical platforms.</p>
+        </div>
+
+        <div class="lead-card">
+          <div class="lead-card-header">
+            <span class="lead-org">FTI Consulting</span>
+            <span class="lead-date">May 2025</span>
+          </div>
+          <h4>IMPACT Leadership Conference</h4>
+          <p>Competitively selected for a 2-day leadership conference. Built relationships with senior consultants and participated in exclusive skill-building workshops across diverse business segments.</p>
+        </div>
+
+        <div class="lead-card">
+          <div class="lead-card-header">
+            <span class="lead-org">Boston Consulting Group</span>
+            <span class="lead-date">April 2025</span>
+          </div>
+          <h4>BCG Advance Participant</h4>
+          <p>Developed and presented strategic recommendations in a team-based simulation modeled after real BCG client engagements. Refined personal brand with BCG professionals.</p>
+        </div>
+
+        <div class="lead-card">
+          <div class="lead-card-header">
+            <span class="lead-org">Citizens Bank</span>
+            <span class="lead-date">March 2025</span>
+          </div>
+          <h4>BankHER Summit</h4>
+          <p>Selected as 1 of 30 participants (from 200+ applicants) for a women in investment banking insight program. Engaged in mock interviews, banking fundamentals, and industry networking.</p>
+        </div>
+
+        <div class="lead-card">
+          <div class="lead-card-header">
+            <span class="lead-org">McKinsey &amp; Company</span>
+            <span class="lead-date">May 2024</span>
+          </div>
+          <h4>McKinsey IGNITE</h4>
+          <p>Participated in a selective leadership experience for undergraduate women. Networked with McKinsey employees and engaged in collaborative consulting workshops.</p>
+        </div>
+
+        <div class="lead-card">
+          <div class="lead-card-header">
+            <span class="lead-org">Beta Alpha Psi</span>
+            <span class="lead-date">Sep 2023 &ndash; Feb 2024</span>
+          </div>
+          <h4>Events Committee Member</h4>
+          <p>Selected as 1 of 6 from 50 applicants. Planned club events, organized logistics, and executed an alumni networking event for 100+ members and 10+ alumni.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <span class="section-label">05 &mdash; Contact</span>
+        <h2 class="section-heading">Let's <em>connect.</em></h2>
+        <p class="contact-sub">I'm always open to new opportunities, collaborations, and conversations. Feel free to reach out.</p>
+        <div class="contact-links">
+          <a href="mailto:harshitak445@gmail.com" class="contact-item">
+            <span class="contact-icon">&#9993;</span>
+            <span>harshitak445@gmail.com</span>
+          </a>
+          <a href="tel:9083324165" class="contact-item">
+            <span class="contact-icon">&#9990;</span>
+            <span>908-332-4165</span>
+          </a>
+          <a href="https://www.linkedin.com/in/harshita-kalyan" target="_blank" rel="noopener" class="contact-item">
+            <span class="contact-icon">in</span>
+            <span>linkedin.com/in/harshita-kalyan</span>
+          </a>
+        </div>
+        <a href="mailto:harshitak445@gmail.com" class="btn-primary">Say Hello &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2025 Harshita Kalyanaraman</span>
+      <span>Rutgers Business School '27</span>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      const s = navToggle.querySelectorAll('span');
+      s[0].style.transform = open ? 'rotate(45deg) translate(5px, 5px)' : '';
+      s[1].style.opacity  = open ? '0' : '';
+      s[2].style.transform = open ? 'rotate(-45deg) translate(5px, -5px)' : '';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+      });
+    });
+  </script>
+</body>
+</html>
